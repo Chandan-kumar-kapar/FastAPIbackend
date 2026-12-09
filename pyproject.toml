@@ -1,0 +1,40 @@
+[project]
+name = "fastapi-enterprise-starter"
+version = "0.1.0"
+description = "Staged reference framework for enterprise FastAPI services"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.166.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "starlette==1.10.0",
+    "uvicorn==0.56.0",
+]
+
+[dependency-groups]
+database = ["alembic==1.20.1", "asyncpg==0.32.0", "psycopg[binary]==3.3.10", "sqlalchemy==2.0.59"]
+identity = ["argon2-cffi==25.1.0", "authlib==1.9.11", "cryptography==51.0.1", "httpx==0.29.0", "pyotp==2.12.4", "redis==8.2.0"]
+platform = ["aiosmtplib==5.1.3", "boto3==1.44.21", "celery[redis]==5.7.0"]
+telemetry = ["opentelemetry-api==1.46.1", "opentelemetry-sdk==1.46.1", "opentelemetry-exporter-otlp-proto-http==1.46.1", "prometheus-client==0.26.0"]
+dev = ["bandit==1.9.4", "coverage[toml]==7.18.0", "httpx==0.29.0", "hypothesis==6.170.35", "mypy==2.4.1", "packaging==26.3", "pip-audit==2.10.1", "pre-commit==4.7.0", "pytest==9.2.0", "pytest-asyncio==1.5.0", "pytest-cov==7.1.0", "ruff==0.17.6", "testcontainers[postgres,redis]==4.15.0"]
+
+[tool.uv]
+required-version = "==0.13.9"
+package = false
+default-groups = []
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"

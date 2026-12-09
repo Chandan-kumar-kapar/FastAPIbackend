@@ -1,0 +1,47 @@
+{
+  "python": "3.12.14",
+  "uv": "0.13.9",
+  "images": {
+    "aquasec/trivy:0.69.3": "sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c",
+    "axllent/mailpit:v1.27.8": "sha256:6abc8e633df15eaf785cfcf38bae48e66f64beecdc03121e249d0f9ec15f0707",
+    "clamav/clamav:1.4.3": "sha256:75fb5fd95fcbe1d7e6d240c369c1572b686ee2c95949d1042b5148de8eddebb4",
+    "ghcr.io/gitleaks/gitleaks:v8.30.0": "sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9",
+    "golang:1.24.8-bookworm": "sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848",
+    "grafana/grafana:12.3.1": "sha256:2175aaa91c96733d86d31cf270d5310b278654b03f5718c59de12a865380a31f",
+    "grafana/loki:3.6.3": "sha256:cd6e176883a90c21755f0315688668991634143423f75bdedfef41441b0fdc3c",
+    "hashicorp/vault:1.21.4": "sha256:4e33b126a59c0c333b76fb4e894722462659a6bec7c48c9ee8cea56fccfd2569",
+    "nginx:1.28.2-alpine": "sha256:5b4900b042ccfa8b0a73df622c3a60f2322faeb2be800cbee5aa7b44d241649e",
+    "otel/opentelemetry-collector-contrib:0.143.0": "sha256:3bc07732530c87c53f9103b01a3afed972fdeba26087a590c1098781736e58c2",
+    "postgres:17.6-bookworm": "sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3",
+    "prom/prometheus:v3.8.1": "sha256:2b6f734e372c1b4717008f7d0a0152316aedd4d13ae17ef1e3268dbfaf68041b",
+    "python:3.12.14-slim-bookworm": "sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
+    "quay.io/keycloak/keycloak:26.4.7": "sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007",
+    "redis:8.2.1-bookworm": "sha256:5fa2edb1e408fa8235e6db8fab01d1afaaae96c9403ba67b70feceb8661e8621"
+  },
+  "actions": {
+    "actions/checkout": {
+      "tag": "v6",
+      "commit": "d23441a48e516b6c34aea4fa41551a30e30af803"
+    },
+    "actions/setup-python": {
+      "tag": "v6",
+      "commit": "ece7cb06caefa5fff74198d8649806c4678c61a1"
+    },
+    "astral-sh/setup-uv": {
+      "tag": "v7",
+      "commit": "37802adc94f370d6bfd71619e3f0bf239e1f3b78"
+    },
+    "actions/upload-artifact": {
+      "tag": "v6",
+      "commit": "b7c566a772e6b6bfb58ed0dc250532a479d7789f"
+    }
+  },
+  "minio_source": {
+    "tag": "RELEASE.2025-10-15T17-29-55Z",
+    "commit": "9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a",
+    "status": "BUILD_AND_REVIEW_PENDING",
+    "verification": "UNVERIFIED",
+    "first_required_subphase": "8B",
+    "requirement": "FILE-02"
+  }
+}

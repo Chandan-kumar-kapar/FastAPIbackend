@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "phase": 0,
+  "required_services": [],
+  "required_tests": [
+    "test_capability_graph",
+    "test_traceability_matches_registry",
+    "test_interpreter_and_reference_pins",
+    "test_installed_direct_dependencies_match_lock",
+    "test_fastapi_starlette_pydantic_httpx_compatibility",
+    "test_phase0_scope_contains_required_deliverables",
+    "test_inconsistent_junit_totals_fail",
+    "test_incomplete_dependency_audit_fails"
+  ],
+  "commands": [
+    {
+      "id": "lock",
+      "argv": [
+        "uv",
+        "lock",
+        "--check"
+      ]
+    },
+    {
+      "id": "sync",
+      "argv": [
+        "uv",
+        "sync",
+        "--locked",
+        "--all-groups"
+      ]
+    },
+    {
+      "id": "installed-consistency",
+      "argv": [
+        "uv",
+        "pip",
+        "check"
+      ]
+    },
+    {
+      "id": "installed-inventory",
+      "argv": [
+        "uv",
+        "pip",
+        "list",
+        "--format",
+        "json"
+      ]
+    },
+    {
+      "id": "lint",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "ruff",
+        "check",
+        "scripts",
+        "tests"
+      ]
+    },
+    {
+      "id": "format",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "tests"
+      ]
+    },
+    {
+      "id": "typing",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "mypy",
+        "scripts/render_traceability.py",
+        "scripts/verify_phase0.py"
+      ]
+    },
+    {
+      "id": "planning",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/planning",
+        "--junitxml",
+        "{artifact_dir}/junit.xml"
+      ]
+    },
+    {
+      "id": "audit",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "pip-audit",
+        "--local",
+        "--progress-spinner",
+        "off",
+        "--cache-dir",
+        ".cache/pip-audit",
+        "--format",
+        "json",
+        "--output",
+        "{artifact_dir}/dependency-audit.json"
+      ]
+    }
+  ],
+  "not_applicable": {
+    "application_coverage": "Phase 0 contains no runtime framework application.",
+    "migrations": "No migration graph until Phase 2.",
+    "real_service_tests": "Phase 0 verifies toolchain and design only.",
+    "deployment_security": "No runtime release artifacts yet.",
+    "minio": "Unverified. FILE-02 first requires a live MinIO check in Phase 8B."
+  },
+  "scope": {
+    "requirements": [
+      "PLAN-01",
+      "PLAN-02",
+      "PLAN-03"
+    ],
+    "expected_deliverables": [
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION_PLAN.md",
+      "MASTER_CHECKLIST.md",
+      "THREAT_MODEL.md",
+      "DATABASE_DESIGN.md",
+      "TECHNOLOGY_STACK.md",
+      "REQUIREMENTS_TRACEABILITY.md",
+      "CAPABILITY_MATRIX.md",
+      "PHASE_HANDOFF.md",
+      "AGENTS.md"
+    ],
+    "non_goals": [
+      "Phase 1 implementation",
+      "Database migrations",
+      "Running or deploying application services",
+      "Live MinIO integration (first required in Phase 8B under FILE-02)"
+    ]
+  }
+}

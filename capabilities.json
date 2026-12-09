@@ -1,0 +1,1844 @@
+[
+  {
+    "id": "PLAN-01",
+    "phase": 0,
+    "capability": "Architecture and decisions",
+    "sections": "1–4,34,38",
+    "tier": "T1",
+    "dependencies": [],
+    "enabled": false,
+    "implementation": "IMPLEMENTED",
+    "verification": "VERIFIED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Documentation and phase plan checks (run result and input hashes under verification/phase_0/)"
+  },
+  {
+    "id": "PLAN-02",
+    "phase": 0,
+    "capability": "Threat model and normalized schema",
+    "sections": "7–9,23,30,38",
+    "tier": "T1",
+    "dependencies": [
+      "PLAN-01"
+    ],
+    "enabled": false,
+    "implementation": "IMPLEMENTED",
+    "verification": "VERIFIED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Entity and security design review (run result and input hashes under verification/phase_0/)"
+  },
+  {
+    "id": "PLAN-03",
+    "phase": 0,
+    "capability": "Reproducible inventory and evidence",
+    "sections": "2,26,33,36,38",
+    "tier": "T1",
+    "dependencies": [
+      "PLAN-01"
+    ],
+    "enabled": false,
+    "implementation": "IMPLEMENTED",
+    "verification": "VERIFIED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Lock, import, audit and inventory checks (run result and input hashes under verification/phase_0/)"
+  },
+  {
+    "id": "CORE-01",
+    "phase": 1,
+    "capability": "Typed settings, profiles and provider registry",
+    "sections": "2,22",
+    "tier": "T1",
+    "dependencies": [
+      "PLAN-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Unsafe profile and unsupported selection rejection"
+  },
+  {
+    "id": "CORE-02",
+    "phase": 1,
+    "capability": "Factory, lifespan and immutable resource state",
+    "sections": "3,25",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Per-instance resource initialization and shutdown"
+  },
+  {
+    "id": "CORE-03",
+    "phase": 1,
+    "capability": "Liveness, readiness and dependency deadlines",
+    "sections": "24–25",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Dependency loss and probe behavior"
+  },
+  {
+    "id": "CORE-04",
+    "phase": 1,
+    "capability": "Dependency direction and async execution",
+    "sections": "3,25",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Architecture checks and event loop responsiveness"
+  },
+  {
+    "id": "CORE-05",
+    "phase": 1,
+    "capability": "Pure ASGI, trusted proxies and request context",
+    "sections": "12,16",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Streaming, cancellation and context leak tests"
+  },
+  {
+    "id": "CORE-06",
+    "phase": 1,
+    "capability": "Host, CORS, CSRF and transport headers",
+    "sections": "14,16",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-05"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Forged forwarding and cross-origin mutations"
+  },
+  {
+    "id": "CORE-07",
+    "phase": 1,
+    "capability": "DTO, Problem Details, conditional and protocol responses",
+    "sections": "14–15",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-05"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Strict nested inputs, PATCH, problem/204/304 and preconditions"
+  },
+  {
+    "id": "CORE-08",
+    "phase": 1,
+    "capability": "Request bounds and cancellation",
+    "sections": "14,16,25",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-05"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Bounded body, overload and disconnect tests"
+  },
+  {
+    "id": "CORE-09",
+    "phase": 1,
+    "capability": "API versioning, OpenAPI and reusable helpers",
+    "sections": "14,17",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-07"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Versioning contract and helper boundary tests"
+  },
+  {
+    "id": "LOG-01",
+    "phase": 1,
+    "capability": "Structured logs, taxonomy, timing and redaction",
+    "sections": "12,16",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-05"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Token/PII leakage regression"
+  },
+  {
+    "id": "DEV-01",
+    "phase": 1,
+    "capability": "Locked dev tooling and verify/doctor commands",
+    "sections": "26,31,36",
+    "tier": "T1",
+    "dependencies": [
+      "PLAN-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Empty/skipped suite rejected and artifact verification"
+  },
+  {
+    "id": "OPS-01",
+    "phase": 1,
+    "capability": "Initial reference container",
+    "sections": "27",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Python pin, non-root startup and smoke"
+  },
+  {
+    "id": "DB-01",
+    "phase": 2,
+    "capability": "PostgreSQL, SQLAlchemy, asyncpg and psycopg",
+    "sections": "8–9",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real async API and sync driver transactions"
+  },
+  {
+    "id": "DB-02",
+    "phase": 2,
+    "capability": "Session, repository, unit of work and pooling",
+    "sections": "3,8",
+    "tier": "T1",
+    "dependencies": [
+      "DB-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Commit, rollback, load strategy and concurrent sessions"
+  },
+  {
+    "id": "DB-03",
+    "phase": 2,
+    "capability": "Alembic migration lifecycle and drift",
+    "sections": "8",
+    "tier": "T1",
+    "dependencies": [
+      "DB-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Fresh install, upgrade, head/drift and safe rollback"
+  },
+  {
+    "id": "DB-04",
+    "phase": 2,
+    "capability": "Distinct owner, migration, bootstrap, API and worker roles",
+    "sections": "7–9",
+    "tier": "T1",
+    "dependencies": [
+      "DB-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Effective grants and RLS privileges under real roles"
+  },
+  {
+    "id": "DB-05",
+    "phase": 2,
+    "capability": "Base models and constrained queries/pagination",
+    "sections": "8",
+    "tier": "T1",
+    "dependencies": [
+      "DB-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Stable cursors, supported operator and bound tests"
+  },
+  {
+    "id": "DB-06",
+    "phase": 2,
+    "capability": "Global identity uniqueness and tenant relationship constraints",
+    "sections": "7–9",
+    "tier": "T1",
+    "dependencies": [
+      "DB-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Concurrent create/restore and composite FK tests"
+  },
+  {
+    "id": "DB-07",
+    "phase": 2,
+    "capability": "Primary reads for sensitive state",
+    "sections": "5–8",
+    "tier": "T1",
+    "dependencies": [
+      "DB-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Stale replica inputs cannot authorize"
+  },
+  {
+    "id": "DB-08",
+    "phase": 2,
+    "capability": "Encryption metadata and blind-index invariants",
+    "sections": "8,23",
+    "tier": "T1",
+    "dependencies": [
+      "DB-06"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Unique rotation schema and staged coexistence tests"
+  },
+  {
+    "id": "TEN-01",
+    "phase": 2,
+    "capability": "Shared-db tenant context and RLS",
+    "sections": "7,9",
+    "tier": "T1",
+    "dependencies": [
+      "DB-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "No context, wrong context and pooled transaction tests"
+  },
+  {
+    "id": "TEN-02",
+    "phase": 2,
+    "capability": "Single-tenant profile with the same isolation",
+    "sections": "7",
+    "tier": "T1",
+    "dependencies": [
+      "TEN-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Bootstrap and runtime scope in both modes"
+  },
+  {
+    "id": "AUD-01",
+    "phase": 2,
+    "capability": "Durable transactional audit and security event primitives",
+    "sections": "9,13",
+    "tier": "T1",
+    "dependencies": [
+      "DB-04",
+      "TEN-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Audit rollback, append grants and independent denial"
+  },
+  {
+    "id": "JOB-01",
+    "phase": 2,
+    "capability": "Transactional outbox primitives",
+    "sections": "9,18",
+    "tier": "T1",
+    "dependencies": [
+      "DB-02",
+      "TEN-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Concurrent claims and rollback consistency"
+  },
+  {
+    "id": "HTTP-01",
+    "phase": 2,
+    "capability": "Durable idempotency and replay ownership",
+    "sections": "14",
+    "tier": "T1",
+    "dependencies": [
+      "DB-02",
+      "TEN-01",
+      "AUD-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Parallel duplicates, mismatch, crash and authorization tests"
+  },
+  {
+    "id": "DEV-02",
+    "phase": 2,
+    "capability": "Bootstrap, demo seeding and first-admin guards",
+    "sections": "31",
+    "tier": "T1",
+    "dependencies": [
+      "DB-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Concurrency and protected environment rejection"
+  },
+  {
+    "id": "ID-01",
+    "phase": 3,
+    "capability": "User lifecycle, registration and invitations",
+    "sections": "5.3",
+    "tier": "T1",
+    "dependencies": [
+      "DB-06",
+      "AUD-01",
+      "LIM-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Account state and authorization transitions"
+  },
+  {
+    "id": "ID-02",
+    "phase": 3,
+    "capability": "Local username/email password and Argon2id",
+    "sections": "5.1,5.4–5.5",
+    "tier": "T1",
+    "dependencies": [
+      "ID-01",
+      "SEC-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Invalid credentials, work-factor and rehash tests"
+  },
+  {
+    "id": "ID-03",
+    "phase": 3,
+    "capability": "Session-bound JWT and server-side sessions",
+    "sections": "5.7–5.8",
+    "tier": "T1",
+    "dependencies": [
+      "ID-02",
+      "DB-07"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Signature, claims, revocation and expiration"
+  },
+  {
+    "id": "ID-04",
+    "phase": 3,
+    "capability": "Opaque refresh rotation and reuse handling",
+    "sections": "5.7",
+    "tier": "T1",
+    "dependencies": [
+      "ID-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Single atomic winner and family revocation"
+  },
+  {
+    "id": "ID-05",
+    "phase": 3,
+    "capability": "Session listing, logout and cleanup contract",
+    "sections": "5.8,5.10",
+    "tier": "T1",
+    "dependencies": [
+      "ID-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Current/all-device revocation and timeout"
+  },
+  {
+    "id": "ID-06",
+    "phase": 3,
+    "capability": "Email verification and neutral recovery/reset",
+    "sections": "5.9–5.11",
+    "tier": "T1",
+    "dependencies": [
+      "ID-03",
+      "MSG-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Token replay, expiry and session invalidation"
+  },
+  {
+    "id": "ID-07",
+    "phase": 3,
+    "capability": "Policy-controlled email magic links",
+    "sections": "5.1,5.9",
+    "tier": "T1",
+    "dependencies": [
+      "ID-06"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Purpose/policy guards and token reuse"
+  },
+  {
+    "id": "ID-08",
+    "phase": 3,
+    "capability": "Policy-controlled email OTP",
+    "sections": "5.1,5.9",
+    "tier": "T1",
+    "dependencies": [
+      "ID-06"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Attempt bound, expiry and one-time use"
+  },
+  {
+    "id": "SEC-01",
+    "phase": 3,
+    "capability": "Lockout and enumeration resistance",
+    "sections": "5.5",
+    "tier": "T1",
+    "dependencies": [
+      "LIM-01",
+      "AUD-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Neutral outcomes across account states"
+  },
+  {
+    "id": "SEC-04",
+    "phase": 3,
+    "capability": "Key-purpose separation and local development signing",
+    "sections": "5.7,23",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Signing rotation and production startup guard until Vault"
+  },
+  {
+    "id": "LIM-01",
+    "phase": 3,
+    "capability": "Redis sensitive throttle with fail-closed operation",
+    "sections": "5,11",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-01",
+      "AUD-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real Redis contention and outage tests"
+  },
+  {
+    "id": "MSG-01",
+    "phase": 3,
+    "capability": "Verification/reset delivery and SMTP/Mailpit",
+    "sections": "5,19",
+    "tier": "T1",
+    "dependencies": [
+      "JOB-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Encrypted courier material and real SMTP capture"
+  },
+  {
+    "id": "JOB-02",
+    "phase": 3,
+    "capability": "Minimal durable security-message delivery",
+    "sections": "5,18–19",
+    "tier": "T1",
+    "dependencies": [
+      "MSG-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Queue outage and recovery without plaintext"
+  },
+  {
+    "id": "AUTHZ-01",
+    "phase": 4,
+    "capability": "Role, permission and hierarchy enforcement",
+    "sections": "6",
+    "tier": "T1",
+    "dependencies": [
+      "DB-07",
+      "TEN-01",
+      "ID-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Cycle, stale-grant and escalation denial"
+  },
+  {
+    "id": "AUTHZ-02",
+    "phase": 4,
+    "capability": "ABAC and constrained delegated access",
+    "sections": "6",
+    "tier": "T1",
+    "dependencies": [
+      "AUTHZ-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Deny precedence and delegation boundary"
+  },
+  {
+    "id": "AUTHZ-03",
+    "phase": 4,
+    "capability": "Resource/action/field access and administrative APIs",
+    "sections": "6,14",
+    "tier": "T1",
+    "dependencies": [
+      "AUTHZ-02",
+      "TEN-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Unauthorized fields, object access, and admin gate"
+  },
+  {
+    "id": "TEN-03",
+    "phase": 4,
+    "capability": "Provision, membership, policies and tenant lifecycle",
+    "sections": "7",
+    "tier": "T1",
+    "dependencies": [
+      "TEN-01",
+      "AUTHZ-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Membership change, suspension and cross-tenant tests"
+  },
+  {
+    "id": "TEN-04",
+    "phase": 4,
+    "capability": "Scoped quotas, flags and controlled export/delete",
+    "sections": "7,30",
+    "tier": "T1",
+    "dependencies": [
+      "TEN-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Size limits, scoped evidence and governed purge"
+  },
+  {
+    "id": "ID-09",
+    "phase": 5,
+    "capability": "Generic OIDC/Keycloak and auth mode policies",
+    "sections": "5.1–5.2",
+    "tier": "T1",
+    "dependencies": [
+      "ID-03",
+      "TEN-03",
+      "INT-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "State, PKCE, nonce, wrong tenant and provider outage"
+  },
+  {
+    "id": "ID-10",
+    "phase": 5,
+    "capability": "TOTP, recovery codes and protected sessions",
+    "sections": "5.6",
+    "tier": "T1",
+    "dependencies": [
+      "ID-03",
+      "SEC-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Replay, brute force and concurrent consumption"
+  },
+  {
+    "id": "ID-11",
+    "phase": 5,
+    "capability": "Administrator MFA and recent assurance/step-up",
+    "sections": "5.6,5.11",
+    "tier": "T1",
+    "dependencies": [
+      "ID-10",
+      "AUTHZ-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "MFA bypass and recovery boundary"
+  },
+  {
+    "id": "ID-12",
+    "phase": 5,
+    "capability": "External linking, provisioning and logout",
+    "sections": "5.2–5.3",
+    "tier": "T1",
+    "dependencies": [
+      "ID-09"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Link proof, stable identity, JIT, logout and replay"
+  },
+  {
+    "id": "ID-13",
+    "phase": 5,
+    "capability": "API keys, service accounts and trusted external M2M",
+    "sections": "5,9",
+    "tier": "T1",
+    "dependencies": [
+      "ID-09",
+      "AUTHZ-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Scope, token type, expiry and immediate revocation"
+  },
+  {
+    "id": "SEC-02",
+    "phase": 5,
+    "capability": "Vault managed reference and blind-index rotation",
+    "sections": "23",
+    "tier": "T1",
+    "dependencies": [
+      "DB-08",
+      "SEC-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real Vault lifecycle, key rotation and outage"
+  },
+  {
+    "id": "CACHE-01",
+    "phase": 6,
+    "capability": "Redis cache provider and tenant namespaces",
+    "sections": "10",
+    "tier": "T1",
+    "dependencies": [
+      "TEN-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Tenant-specific keying and multi-process agreement"
+  },
+  {
+    "id": "CACHE-02",
+    "phase": 6,
+    "capability": "Invalidation, TTL, stampede and consistency",
+    "sections": "10",
+    "tier": "T1",
+    "dependencies": [
+      "CACHE-01",
+      "DB-07"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Stale privileges denied and bounded fallback"
+  },
+  {
+    "id": "LIM-02",
+    "phase": 6,
+    "capability": "Distributed limits by route/identity/tenant/plan",
+    "sections": "11",
+    "tier": "T1",
+    "dependencies": [
+      "LIM-01",
+      "TEN-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Multi-process budgets and retry headers"
+  },
+  {
+    "id": "AUD-02",
+    "phase": 7,
+    "capability": "Append-only audit integrity and signed checkpoints",
+    "sections": "13",
+    "tier": "T1",
+    "dependencies": [
+      "AUD-01",
+      "SEC-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Tamper detection under concurrency and external anchors"
+  },
+  {
+    "id": "AUD-03",
+    "phase": 7,
+    "capability": "Governed audit search, export and retention",
+    "sections": "13,30",
+    "tier": "T1",
+    "dependencies": [
+      "AUD-02",
+      "AUTHZ-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Limited read/erase privileges and redacted export"
+  },
+  {
+    "id": "LOG-02",
+    "phase": 7,
+    "capability": "Loki log collection and retention",
+    "sections": "12,24",
+    "tier": "T1",
+    "dependencies": [
+      "LOG-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real Loki ingestion and masking"
+  },
+  {
+    "id": "OBS-01",
+    "phase": 7,
+    "capability": "OpenTelemetry collector and distributed tracing",
+    "sections": "24",
+    "tier": "T1",
+    "dependencies": [
+      "LOG-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Context propagation and bounded failures"
+  },
+  {
+    "id": "OBS-02",
+    "phase": 7,
+    "capability": "Prometheus, Grafana, alerts and cardinality",
+    "sections": "24",
+    "tier": "T1",
+    "dependencies": [
+      "OBS-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Scrape, dashboard and alert pipeline checks"
+  },
+  {
+    "id": "JOB-03",
+    "phase": 8,
+    "capability": "Celery prefork, Redis broker and Beat",
+    "sections": "18",
+    "tier": "T1",
+    "dependencies": [
+      "JOB-01",
+      "LIM-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real workers, leases, retry exhaustion and warm shutdown"
+  },
+  {
+    "id": "JOB-04",
+    "phase": 8,
+    "capability": "Bounded built-in jobs, delivery replay and reconciliation",
+    "sections": "18",
+    "tier": "T1",
+    "dependencies": [
+      "JOB-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Duplicate delivery and crash before/after effect"
+  },
+  {
+    "id": "MSG-02",
+    "phase": 8,
+    "capability": "SMTP notifications, template versions and delivery state",
+    "sections": "19",
+    "tier": "T1",
+    "dependencies": [
+      "MSG-01",
+      "JOB-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Localized templates, tracking and ambiguous timeout"
+  },
+  {
+    "id": "FILE-01",
+    "phase": 8,
+    "capability": "Private local storage and HTTP streaming",
+    "sections": "14,20",
+    "tier": "T1",
+    "dependencies": [
+      "AUTHZ-03",
+      "CORE-05"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Path containment, disconnect and access tests"
+  },
+  {
+    "id": "FILE-02",
+    "phase": 8,
+    "capability": "S3 protocol storage and MinIO reference",
+    "sections": "20",
+    "tier": "T1",
+    "dependencies": [
+      "FILE-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "BLOCKED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Phase 8B: reviewed and pinned MinIO build, real isolated storage contract, cross-tenant denial, signed URLs and recovery checks"
+  },
+  {
+    "id": "FILE-03",
+    "phase": 8,
+    "capability": "ClamAV malware scanning, quarantine and cleanup",
+    "sections": "20",
+    "tier": "T1",
+    "dependencies": [
+      "FILE-01",
+      "JOB-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Scanner outage and interrupted upload"
+  },
+  {
+    "id": "INT-03",
+    "phase": 5,
+    "capability": "Connection-time outbound enforcement for OIDC discovery, JWKS and token exchange",
+    "sections": "5.2,5.11,21.1",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-08"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Trusted issuer and endpoint allowlists, verified peer and TLS checks, bounded fetches and isolated negative integration tests"
+  },
+  {
+    "id": "INT-01",
+    "phase": 8,
+    "capability": "Bounded outbound HTTPX policy, egress and circuit breaker",
+    "sections": "21",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-08",
+      "INT-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Connection-time address controls and provider failure tests"
+  },
+  {
+    "id": "INT-02",
+    "phase": 8,
+    "capability": "Signed webhooks, replay protection and durable delivery",
+    "sections": "21",
+    "tier": "T1",
+    "dependencies": [
+      "INT-01",
+      "JOB-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Signature, timestamp, duplicate and history checks"
+  },
+  {
+    "id": "OPS-02",
+    "phase": 9,
+    "capability": "Linux Compose/Nginx reference and graceful drain",
+    "sections": "25,27",
+    "tier": "T1",
+    "dependencies": [
+      "OPS-01",
+      "JOB-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real Compose profile smoke and shutdown"
+  },
+  {
+    "id": "OPS-03",
+    "phase": 9,
+    "capability": "GitHub Actions, locked tools and protected release",
+    "sections": "28",
+    "tier": "T1",
+    "dependencies": [
+      "DEV-01"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Pinned workflow, least privilege and artifact provenance"
+  },
+  {
+    "id": "OPS-04",
+    "phase": 9,
+    "capability": "Bandit, pip-audit, Gitleaks, Trivy, SBOM and gates",
+    "sections": "28",
+    "tier": "T1",
+    "dependencies": [
+      "OPS-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Scanner outputs, exception expiry and SBOM"
+  },
+  {
+    "id": "OPS-05",
+    "phase": 9,
+    "capability": "Privacy classification, deletion and ASVS/API mapping",
+    "sections": "30",
+    "tier": "T1",
+    "dependencies": [
+      "AUD-03",
+      "TEN-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Reviewed control mapping and governance workflows"
+  },
+  {
+    "id": "OPS-06",
+    "phase": 9,
+    "capability": "Backup/restore, key and object recovery",
+    "sections": "29",
+    "tier": "T1",
+    "dependencies": [
+      "OPS-02",
+      "FILE-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Disposable restore, PITR and recorded objectives"
+  },
+  {
+    "id": "OPS-07",
+    "phase": 9,
+    "capability": "Operations runbooks and incident/failover drills",
+    "sections": "29",
+    "tier": "T1",
+    "dependencies": [
+      "OPS-02",
+      "OBS-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Queue, Redis, IdP, audit/storage and failover drills"
+  },
+  {
+    "id": "SEC-03",
+    "phase": 9,
+    "capability": "Production key and secret lifecycle",
+    "sections": "23,27",
+    "tier": "T1",
+    "dependencies": [
+      "SEC-02",
+      "OPS-02"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Restore, compromise, rekey and secure injection"
+  },
+  {
+    "id": "DEV-03",
+    "phase": 10,
+    "capability": "Project and module generator",
+    "sections": "32",
+    "tier": "T1",
+    "dependencies": [
+      "CORE-01",
+      "OPS-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Clean-directory installs, migrations, startup and profile checks"
+  },
+  {
+    "id": "DEV-04",
+    "phase": 10,
+    "capability": "Reference example, API examples and Postman collection",
+    "sections": "31–32",
+    "tier": "T1",
+    "dependencies": [
+      "DEV-03",
+      "AUTHZ-03"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Resource, field, audit and idempotency contract"
+  },
+  {
+    "id": "DEV-05",
+    "phase": 10,
+    "capability": "Performance and evidence across critical suites",
+    "sections": "25–26,33",
+    "tier": "T1",
+    "dependencies": [
+      "OPS-02",
+      "DEV-04"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Recorded load, reliability, coverage and regressions"
+  },
+  {
+    "id": "OPS-08",
+    "phase": 10,
+    "capability": "Reference release and independent approval inputs",
+    "sections": "36–37",
+    "tier": "T1",
+    "dependencies": [
+      "DEV-05",
+      "OPS-04",
+      "OPS-06"
+    ],
+    "enabled": false,
+    "implementation": "NOT_STARTED",
+    "verification": "NOT_STARTED",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Fresh release evidence and owner gates"
+  },
+  {
+    "id": "OPT-01",
+    "phase": 2,
+    "capability": "MySQL/MariaDB adapter",
+    "sections": "2,8",
+    "tier": "T2",
+    "dependencies": [
+      "DB-01"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real engine transaction and migration contract"
+  },
+  {
+    "id": "OPT-02",
+    "phase": 2,
+    "capability": "SQLite limited tests",
+    "sections": "2,8",
+    "tier": "T2",
+    "dependencies": [
+      "DB-01"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Limited adapter contract; no RLS substitution"
+  },
+  {
+    "id": "OPT-03",
+    "phase": 5,
+    "capability": "WebAuthn/passkeys",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "ID-10"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Origin and challenge binding"
+  },
+  {
+    "id": "OPT-04",
+    "phase": 5,
+    "capability": "Microsoft Entra ID OIDC profile",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "ID-09"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real Entra issuer, tenant and claim tests"
+  },
+  {
+    "id": "OPT-05",
+    "phase": 5,
+    "capability": "Google OIDC profile",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "ID-09"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real provider issuer and claim tests"
+  },
+  {
+    "id": "OPT-06",
+    "phase": 5,
+    "capability": "Okta OIDC profile",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "ID-09"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real provider issuer and claim tests"
+  },
+  {
+    "id": "OPT-07",
+    "phase": 5,
+    "capability": "Auth0 OIDC profile",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "ID-09"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real provider issuer and claim tests"
+  },
+  {
+    "id": "OPT-08",
+    "phase": 5,
+    "capability": "GitHub OAuth profile",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "ID-09"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real OAuth flow and stable account identity"
+  },
+  {
+    "id": "OPT-09",
+    "phase": 3,
+    "capability": "Legacy credentials",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "ID-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Explicit migration and downgrade prevention"
+  },
+  {
+    "id": "OPT-10",
+    "phase": 3,
+    "capability": "Phone verification",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "ID-06"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Selected provider proof and policy boundary"
+  },
+  {
+    "id": "OPT-11",
+    "phase": 3,
+    "capability": "CAPTCHA",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "SEC-01"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Provider contract and fail policy"
+  },
+  {
+    "id": "OPT-12",
+    "phase": 3,
+    "capability": "Anomaly or risk detection",
+    "sections": "2,5",
+    "tier": "T2",
+    "dependencies": [
+      "SEC-01"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Privacy and policy verification"
+  },
+  {
+    "id": "OPT-13",
+    "phase": 8,
+    "capability": "RabbitMQ broker",
+    "sections": "2,18",
+    "tier": "T2",
+    "dependencies": [
+      "JOB-03"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real broker lifecycle and replay behavior"
+  },
+  {
+    "id": "OPT-14",
+    "phase": 8,
+    "capability": "Microsoft Graph mail",
+    "sections": "2,19",
+    "tier": "T2",
+    "dependencies": [
+      "MSG-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real Graph mail and retry behavior"
+  },
+  {
+    "id": "OPT-15",
+    "phase": 8,
+    "capability": "Amazon SES",
+    "sections": "2,19",
+    "tier": "T2",
+    "dependencies": [
+      "MSG-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real provider IAM and delivery"
+  },
+  {
+    "id": "OPT-16",
+    "phase": 8,
+    "capability": "SendGrid",
+    "sections": "2,19",
+    "tier": "T2",
+    "dependencies": [
+      "MSG-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real adapter delivery and security"
+  },
+  {
+    "id": "OPT-17",
+    "phase": 8,
+    "capability": "Azure Blob",
+    "sections": "2,20",
+    "tier": "T2",
+    "dependencies": [
+      "FILE-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real object authorization and lifecycle"
+  },
+  {
+    "id": "OPT-18",
+    "phase": 8,
+    "capability": "AWS S3 vendor profile",
+    "sections": "2,20",
+    "tier": "T2",
+    "dependencies": [
+      "FILE-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real IAM, storage and tenancy tests"
+  },
+  {
+    "id": "OPT-19",
+    "phase": 5,
+    "capability": "AWS Secrets Manager/KMS",
+    "sections": "2,23",
+    "tier": "T2",
+    "dependencies": [
+      "SEC-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real identities, key boundaries and failure"
+  },
+  {
+    "id": "OPT-20",
+    "phase": 5,
+    "capability": "Azure Key Vault",
+    "sections": "2,23",
+    "tier": "T2",
+    "dependencies": [
+      "SEC-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real identities, key boundaries and failure"
+  },
+  {
+    "id": "OPT-21",
+    "phase": 9,
+    "capability": "Azure Pipelines",
+    "sections": "2,28",
+    "tier": "T2",
+    "dependencies": [
+      "OPS-03"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Locked and protected pipeline gates"
+  },
+  {
+    "id": "OPT-22",
+    "phase": 7,
+    "capability": "Alternative telemetry sinks",
+    "sections": "2,12,24",
+    "tier": "T2",
+    "dependencies": [
+      "OBS-01"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real signal sink and privacy budget"
+  },
+  {
+    "id": "OPT-23",
+    "phase": 9,
+    "capability": "systemd",
+    "sections": "2,27",
+    "tier": "T2",
+    "dependencies": [
+      "OPS-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Real process isolation and shutdown"
+  },
+  {
+    "id": "OPT-24",
+    "phase": 9,
+    "capability": "Local database administration UI",
+    "sections": "27,31",
+    "tier": "T2",
+    "dependencies": [
+      "OPS-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Only opt-in development profile, private access"
+  },
+  {
+    "id": "EXT-01",
+    "phase": 2,
+    "capability": "Oracle",
+    "sections": "2,8",
+    "tier": "T3",
+    "dependencies": [
+      "DB-01"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document engine adapter contract and isolation gaps"
+  },
+  {
+    "id": "EXT-02",
+    "phase": 2,
+    "capability": "SQL Server",
+    "sections": "2,8",
+    "tier": "T3",
+    "dependencies": [
+      "DB-01"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document engine adapter contract and isolation gaps"
+  },
+  {
+    "id": "EXT-03",
+    "phase": 4,
+    "capability": "Schema per tenant",
+    "sections": "2,7",
+    "tier": "T3",
+    "dependencies": [
+      "TEN-03"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document schema routing and pooled isolation plan"
+  },
+  {
+    "id": "EXT-04",
+    "phase": 4,
+    "capability": "Database per tenant",
+    "sections": "2,7",
+    "tier": "T3",
+    "dependencies": [
+      "TEN-03"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document connection routing and lifecycle plan"
+  },
+  {
+    "id": "EXT-05",
+    "phase": 5,
+    "capability": "SAML via broker",
+    "sections": "2,5",
+    "tier": "T3",
+    "dependencies": [
+      "ID-09"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document trusted assertions and assertion replay test plan"
+  },
+  {
+    "id": "EXT-06",
+    "phase": 5,
+    "capability": "SCIM",
+    "sections": "2,5",
+    "tier": "T3",
+    "dependencies": [
+      "ID-12"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document provisioning authorization and idempotent deprovisioning"
+  },
+  {
+    "id": "EXT-07",
+    "phase": 8,
+    "capability": "SMS delivery",
+    "sections": "2,19",
+    "tier": "T3",
+    "dependencies": [
+      "MSG-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document provider and assurance limits"
+  },
+  {
+    "id": "EXT-08",
+    "phase": 8,
+    "capability": "Push delivery",
+    "sections": "2,19",
+    "tier": "T3",
+    "dependencies": [
+      "MSG-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document destination and credential lifecycle"
+  },
+  {
+    "id": "EXT-09",
+    "phase": 9,
+    "capability": "Kubernetes",
+    "sections": "2,27",
+    "tier": "T3",
+    "dependencies": [
+      "OPS-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document deployment/drain test plan"
+  },
+  {
+    "id": "EXT-10",
+    "phase": 9,
+    "capability": "AWS infrastructure",
+    "sections": "2,27",
+    "tier": "T3",
+    "dependencies": [
+      "OPS-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document deployment and identity integration plan"
+  },
+  {
+    "id": "EXT-11",
+    "phase": 9,
+    "capability": "Azure infrastructure",
+    "sections": "2,27",
+    "tier": "T3",
+    "dependencies": [
+      "OPS-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document deployment and identity integration plan"
+  },
+  {
+    "id": "EXT-12",
+    "phase": 7,
+    "capability": "WORM audit archive",
+    "sections": "2,13",
+    "tier": "T3",
+    "dependencies": [
+      "AUD-02"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document retention lock, access and restore"
+  },
+  {
+    "id": "EXT-13",
+    "phase": 5,
+    "capability": "Administrative impersonation",
+    "sections": "2,6",
+    "tier": "T3",
+    "dependencies": [
+      "AUTHZ-03",
+      "ID-11"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document assurance, scoped 15-minute access and explicit audit"
+  },
+  {
+    "id": "EXT-14",
+    "phase": 8,
+    "capability": "WebSocket endpoints",
+    "sections": "2,14",
+    "tier": "T3",
+    "dependencies": [
+      "ID-03",
+      "TEN-03"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document Origin, revocation, bounds and disconnect checks"
+  },
+  {
+    "id": "EXT-15",
+    "phase": 8,
+    "capability": "SSE endpoints",
+    "sections": "2,14",
+    "tier": "T3",
+    "dependencies": [
+      "ID-03",
+      "TEN-03"
+    ],
+    "enabled": false,
+    "implementation": "DEFERRED",
+    "verification": "NOT_APPLICABLE",
+    "deployment": "NOT_ELIGIBLE",
+    "acceptance": "Document long-lived authorization and backpressure checks"
+  }
+]
