@@ -16,3 +16,7 @@ consume the registry and reject unsupported combinations or missing prerequisite
 Packaging modes are independent of provider certification. Mailpit remains local/test.
 Single-tenant, local identity and minimal deployments retain mandatory controls. MinIO
 protocol validation is independent of Amazon S3 IAM or production deployment approval.
+
+Phase 1A verifies core requirements separately from provider availability. Runtime
+enablement in the inventory describes whether a capability can be selected through
+the provider settings. Phase 1A offers health probes without any selectable providers.

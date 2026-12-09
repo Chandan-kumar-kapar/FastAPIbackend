@@ -33,3 +33,15 @@ See IMPLEMENTATION_PLAN.md for per-subphase behaviors, services and exit checks.
 Use PostgreSQL/Redis and the selected providers for real integration tests. The
 Phase 0 ASGI probe lives entirely in tests. It checks dependency compatibility and
 does not start a deployed framework service.
+
+## Phase 1A
+
+Run make doctor and make verify-phase PHASE=1A from the checkout. The latter uses the
+original Phase 0 manifest and verification/phase_1a.json. It requires exactly the
+registered passing cases in each JUnit and checks coverage on the app and its
+settings, capability and lifecycle modules. Results under verification/phase_1a
+include the current file hashes and nested Phase 0 regression artifacts. Those
+regression results do not replace the independently accepted Phase 0 run.
+
+The two narrow call-arg type exceptions cover Pydantic Settings' runtime-supported
+_env_file override, which its generated mypy signature does not expose.

@@ -52,7 +52,8 @@ subphase starts. File paths shown are ownership boundaries for the later work.
 Each work package requires approval, its preceding accepted work package, all
 capability dependencies listed in the registry, and availability of its listed test
 services before verification. Register its exact required tests in the phase manifest
-before implementation. For this review, Phase 0 remains the only authorized scope.
+before implementation. Phase 0 is accepted. Phase 1A is the current authorized
+work package. Phase 1B requires separate authorization after review of the 1A gate.
 
 ## Dependency gates
 

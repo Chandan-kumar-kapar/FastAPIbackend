@@ -14,3 +14,10 @@
   wrapping, and scheduled outbound OIDC protections before provider activation.
 - Added evidence integrity checks for JUnit totals and full dependency audit coverage.
 - Recorded MinIO as unverified and documented its Phase 8B resolution gate.
+
+## Unreleased · Phase 1A
+
+- Recorded independent acceptance of Phase 0 and verified its input hashes before edits.
+- Added a health-only FastAPI factory with typed profiles, fail-closed selections and
+  per-instance resource management and readiness bounds.
+- Registered the Phase 1A verification gate and retained the original Phase 0 evidence.

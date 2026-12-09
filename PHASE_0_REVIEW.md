@@ -32,3 +32,12 @@ storage verification documented in TECHNOLOGY_STACK.md. Project owners still
 need to select production hosts and issuers, limit and retention values, key
 ownership, deployment topology and recovery objectives. Review this phase
 independently before accepting it or authorizing application implementation.
+
+## Independent acceptance
+
+The user independently accepted Phase 0 for run 20261209T073635.363784Z and snapshot
+59e43389b2fb934925f06ad07416f58fd95955eb14b70ccc6bfdc4cf4c28961c on 2026-12-09.
+Before the first Phase 1A edit, all 24 inputs, the accepted report and every
+run artifact matched the recorded hashes. The original evidence remains the
+acceptance record. The user authorized Phase 1A only. MinIO remains unverified
+until Phase 8B.

@@ -9,17 +9,17 @@ Phase 0 enables zero runtime capabilities and none is deployment eligible.
 | PLAN-01 | Architecture and decisions | T1 / 0 | 1–4,34,38 | — | IMPLEMENTED | VERIFIED | DISABLED | NOT_ELIGIBLE | Documentation and phase plan checks (run result and input hashes under verification/phase_0/) |
 | PLAN-02 | Threat model and normalized schema | T1 / 0 | 7–9,23,30,38 | PLAN-01 | IMPLEMENTED | VERIFIED | DISABLED | NOT_ELIGIBLE | Entity and security design review (run result and input hashes under verification/phase_0/) |
 | PLAN-03 | Reproducible inventory and evidence | T1 / 0 | 2,26,33,36,38 | PLAN-01 | IMPLEMENTED | VERIFIED | DISABLED | NOT_ELIGIBLE | Lock, import, audit and inventory checks (run result and input hashes under verification/phase_0/) |
-| CORE-01 | Typed settings, profiles and provider registry | T1 / 1 | 2,22 | PLAN-03 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Unsafe profile and unsupported selection rejection |
-| CORE-02 | Factory, lifespan and immutable resource state | T1 / 1 | 3,25 | CORE-01 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Per-instance resource initialization and shutdown |
-| CORE-03 | Liveness, readiness and dependency deadlines | T1 / 1 | 24–25 | CORE-02 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Dependency loss and probe behavior |
-| CORE-04 | Dependency direction and async execution | T1 / 1 | 3,25 | CORE-02 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Architecture checks and event loop responsiveness |
+| CORE-01 | Typed settings, profiles and provider registry | T1 / 1 | 2,22 | PLAN-03 | IMPLEMENTED | VERIFIED | DISABLED | NOT_ELIGIBLE | Unsafe profile and unsupported selection rejection (Phase 1A gate under verification/phase_1a/) |
+| CORE-02 | Factory, lifespan and immutable resource state | T1 / 1 | 3,25 | CORE-01 | IMPLEMENTED | VERIFIED | DISABLED | NOT_ELIGIBLE | Per-instance resource initialization and shutdown (Phase 1A gate under verification/phase_1a/) |
+| CORE-03 | Liveness, readiness and dependency deadlines | T1 / 1 | 24–25 | CORE-02 | IMPLEMENTED | VERIFIED | DISABLED | NOT_ELIGIBLE | Dependency loss and probe behavior (Phase 1A gate under verification/phase_1a/) |
+| CORE-04 | Dependency direction and async execution | T1 / 1 | 3,25 | CORE-02 | IMPLEMENTED | VERIFIED | DISABLED | NOT_ELIGIBLE | Architecture checks and event loop responsiveness (Phase 1A gate under verification/phase_1a/) |
 | CORE-05 | Pure ASGI, trusted proxies and request context | T1 / 1 | 12,16 | CORE-02 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Streaming, cancellation and context leak tests |
 | CORE-06 | Host, CORS, CSRF and transport headers | T1 / 1 | 14,16 | CORE-05 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Forged forwarding and cross-origin mutations |
 | CORE-07 | DTO, Problem Details, conditional and protocol responses | T1 / 1 | 14–15 | CORE-05 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Strict nested inputs, PATCH, problem/204/304 and preconditions |
 | CORE-08 | Request bounds and cancellation | T1 / 1 | 14,16,25 | CORE-05 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Bounded body, overload and disconnect tests |
 | CORE-09 | API versioning, OpenAPI and reusable helpers | T1 / 1 | 14,17 | CORE-07 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Versioning contract and helper boundary tests |
 | LOG-01 | Structured logs, taxonomy, timing and redaction | T1 / 1 | 12,16 | CORE-05 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Token/PII leakage regression |
-| DEV-01 | Locked dev tooling and verify/doctor commands | T1 / 1 | 26,31,36 | PLAN-03 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Empty/skipped suite rejected and artifact verification |
+| DEV-01 | Locked dev tooling and verify/doctor commands | T1 / 1 | 26,31,36 | PLAN-03 | IMPLEMENTED | VERIFIED | DISABLED | NOT_ELIGIBLE | Empty/skipped suite rejected and artifact verification (Phase 1A gate under verification/phase_1a/) |
 | OPS-01 | Initial reference container | T1 / 1 | 27 | CORE-02 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Python pin, non-root startup and smoke |
 | DB-01 | PostgreSQL, SQLAlchemy, asyncpg and psycopg | T1 / 2 | 8–9 | CORE-02 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Real async API and sync driver transactions |
 | DB-02 | Session, repository, unit of work and pooling | T1 / 2 | 3,8 | DB-01 | NOT_STARTED | NOT_STARTED | DISABLED | NOT_ELIGIBLE | Commit, rollback, load strategy and concurrent sessions |

@@ -52,10 +52,10 @@
       "PLAN-03"
     ],
     "enabled": false,
-    "implementation": "NOT_STARTED",
-    "verification": "NOT_STARTED",
+    "implementation": "IMPLEMENTED",
+    "verification": "VERIFIED",
     "deployment": "NOT_ELIGIBLE",
-    "acceptance": "Unsafe profile and unsupported selection rejection"
+    "acceptance": "Unsafe profile and unsupported selection rejection (Phase 1A gate under verification/phase_1a/)"
   },
   {
     "id": "CORE-02",
@@ -67,10 +67,10 @@
       "CORE-01"
     ],
     "enabled": false,
-    "implementation": "NOT_STARTED",
-    "verification": "NOT_STARTED",
+    "implementation": "IMPLEMENTED",
+    "verification": "VERIFIED",
     "deployment": "NOT_ELIGIBLE",
-    "acceptance": "Per-instance resource initialization and shutdown"
+    "acceptance": "Per-instance resource initialization and shutdown (Phase 1A gate under verification/phase_1a/)"
   },
   {
     "id": "CORE-03",
@@ -82,10 +82,10 @@
       "CORE-02"
     ],
     "enabled": false,
-    "implementation": "NOT_STARTED",
-    "verification": "NOT_STARTED",
+    "implementation": "IMPLEMENTED",
+    "verification": "VERIFIED",
     "deployment": "NOT_ELIGIBLE",
-    "acceptance": "Dependency loss and probe behavior"
+    "acceptance": "Dependency loss and probe behavior (Phase 1A gate under verification/phase_1a/)"
   },
   {
     "id": "CORE-04",
@@ -97,10 +97,10 @@
       "CORE-02"
     ],
     "enabled": false,
-    "implementation": "NOT_STARTED",
-    "verification": "NOT_STARTED",
+    "implementation": "IMPLEMENTED",
+    "verification": "VERIFIED",
     "deployment": "NOT_ELIGIBLE",
-    "acceptance": "Architecture checks and event loop responsiveness"
+    "acceptance": "Architecture checks and event loop responsiveness (Phase 1A gate under verification/phase_1a/)"
   },
   {
     "id": "CORE-05",
@@ -202,10 +202,10 @@
       "PLAN-03"
     ],
     "enabled": false,
-    "implementation": "NOT_STARTED",
-    "verification": "NOT_STARTED",
+    "implementation": "IMPLEMENTED",
+    "verification": "VERIFIED",
     "deployment": "NOT_ELIGIBLE",
-    "acceptance": "Empty/skipped suite rejected and artifact verification"
+    "acceptance": "Empty/skipped suite rejected and artifact verification (Phase 1A gate under verification/phase_1a/)"
   },
   {
     "id": "OPS-01",

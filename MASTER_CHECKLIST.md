@@ -2,8 +2,9 @@
 
 | Phase | Gate | Status |
 |---|---|---|
-| 0 | Requirements inventory, design, threat model, schema/roles, compatibility, staged verification and handoff | VERIFIED, independent review pending |
-| 1 | App factory, configuration, ASGI lifecycle, security headers, contract and profile tests | NOT_STARTED |
+| 0 | Requirements inventory, design, threat model, schema/roles, compatibility, staged verification and handoff | ACCEPTED (run 20261209T073635.363784Z) |
+| 1A | App factory, configuration, provider rejection, lifecycle, bounded health and dependency direction | VERIFIED, review pending |
+| 1B | Middleware, security headers, error contracts and initial container | NOT_STARTED |
 | 2 | PostgreSQL roles and RLS, migration graph, durable audit/outbox/idempotency and bootstrap | NOT_STARTED |
 | 3 | Secure local account/password flows, revocable sessions, audited recovery and required limiter | NOT_STARTED |
 | 4 | Resource and field authorization, tenant isolation, pooled/direct negative checks | NOT_STARTED |

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "phase": "1A",
+  "accepted_baseline": {
+    "run_id": "20261209T073635.363784Z",
+    "snapshot_sha256": "59e43389b2fb934925f06ad07416f58fd95955eb14b70ccc6bfdc4cf4c28961c"
+  },
+  "scope": {
+    "requirements": [
+      "CORE-01",
+      "CORE-02",
+      "CORE-03",
+      "CORE-04",
+      "DEV-01"
+    ],
+    "expected_paths": [
+      "app/factory.py",
+      "app/core/settings.py",
+      "app/core/capabilities.py",
+      "app/core/lifecycle.py",
+      "app/api/health.py",
+      "tests/api/test_phase1a.py",
+      "Makefile",
+      "scripts/verify_phase1a.py"
+    ],
+    "non_goals": [
+      "Database and cache connections",
+      "Identity and authorization features",
+      "Phase 1B middleware, logging, error contracts and container work",
+      "Deployment drain and external deployment"
+    ]
+  },
+  "required_services": [],
+  "regression_manifest": "verification/phase_0.json",
+  "required_tests": [
+    "test_factory_starts_only_health_routes",
+    "test_profile_parsing_and_deployment_profiles_fail_closed",
+    "test_local_dotenv_is_explicit_and_cannot_change_profile",
+    "test_rejects_unknown_and_unavailable_providers",
+    "test_per_instance_lifespan_and_shutdown",
+    "test_startup_failure_cleans_up_acquired_resources",
+    "test_readiness_failure_and_recovery_keep_liveness_independent",
+    "test_readiness_timeout_cancels_probe",
+    "test_overlapping_readiness_requests_share_probe_capacity",
+    "test_dependency_direction",
+    "test_readiness_rejects_late_success_and_recovers",
+    "test_readiness_discards_success_after_timeout_cancellation",
+    "test_readiness_propagates_request_cancellation",
+    "test_coverage_accepts_valid_boundary_rates",
+    "test_coverage_rejects_invalid_rates"
+  ],
+  "commands": [
+    {
+      "id": "lint",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "ruff",
+        "check",
+        "app",
+        "scripts",
+        "tests"
+      ]
+    },
+    {
+      "id": "format",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "ruff",
+        "format",
+        "--check",
+        "app",
+        "scripts",
+        "tests"
+      ]
+    },
+    {
+      "id": "typing",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "mypy",
+        "app",
+        "scripts/verify_phase1a.py"
+      ]
+    },
+    {
+      "id": "doctor",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "python",
+        "-m",
+        "scripts.verify_phase1a",
+        "--doctor"
+      ]
+    },
+    {
+      "id": "phase1a",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--all-groups",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/api/test_phase1a.py",
+        "--junitxml",
+        "{artifact_dir}/junit.xml",
+        "--cov=app",
+        "--cov-report=term",
+        "--cov-report=xml:{artifact_dir}/coverage.xml"
+      ]
+    }
+  ],
+  "minimum_line_coverage": {
+    "app": 0.8,
+    "settings.py": 0.9,
+    "capabilities.py": 0.9,
+    "lifecycle.py": 0.9
+  }
+}
